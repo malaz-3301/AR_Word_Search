@@ -29,3 +29,14 @@
   pairs and the two confusion matrices. Selected Otsu with symmetric Chamfer for
   the next development step based on the 446 development cells.
 - Kept Board Games and Music reserved for the final held-out evaluation.
+
+## Exact word search
+
+- Used an AI coding assistant to draft the straight-line search, word-list
+  loader, second notebook and tests for the T3 fixture contract.
+- Implemented the search with the existing eight direction offsets and the
+  supplied neighbor map. Kept each distinct path, and collapsed reverse
+  views of the same palindromic segment.
+- Checked all eight moves, shared cells, repeated appearances, blank cells,
+  false positives from turns, and development fixture results. The reference
+  grids and the Chamfer reader gave the same word paths on all three sheets.

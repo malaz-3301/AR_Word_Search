@@ -1,0 +1,4 @@
+sheet,queries,reference_found,reader_found,identical_results,identical_paths,reference_absent,reader_absent,median_search_ms
+nature,10,9,9,10,9,ZEBRA,ZEBRA,0.1461
+card_games,10,9,9,10,9,ZEBRA,ZEBRA,0.2018
+computer_vision,10,8,8,10,8,ROBOT ZEBRA,ROBOT ZEBRA,0.1123
