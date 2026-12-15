@@ -1,0 +1,143 @@
+{
+  "nature": {
+    "original_filename": "photo_2026-12-15_13-00-37.webp",
+    "rows": 11,
+    "cols": 11,
+    "quarter_turns_ccw": 3,
+    "cell_grid_corners": [
+      [
+        413,
+        591
+      ],
+      [
+        1165,
+        612
+      ],
+      [
+        1163,
+        1337
+      ],
+      [
+        393,
+        1328
+      ]
+    ],
+    "split": "development",
+    "expected_missing": [
+      "ZEBRA"
+    ]
+  },
+  "board_games": {
+    "original_filename": "photo_2026-12-15_13-00-43.webp",
+    "rows": 10,
+    "cols": 10,
+    "quarter_turns_ccw": 0,
+    "cell_grid_corners": [
+      [
+        304,
+        711
+      ],
+      [
+        1214,
+        733
+      ],
+      [
+        1212,
+        1481
+      ],
+      [
+        282,
+        1468
+      ]
+    ],
+    "split": "holdout",
+    "expected_missing": [
+      "ZEBRA"
+    ]
+  },
+  "card_games": {
+    "original_filename": "photo_2026-12-15_13-00-46.webp",
+    "rows": 15,
+    "cols": 15,
+    "quarter_turns_ccw": 3,
+    "cell_grid_corners": [
+      [
+        453,
+        593
+      ],
+      [
+        1093,
+        612
+      ],
+      [
+        1084,
+        1244
+      ],
+      [
+        438,
+        1240
+      ]
+    ],
+    "split": "development",
+    "expected_missing": [
+      "ZEBRA"
+    ]
+  },
+  "music": {
+    "original_filename": "photo_2026-12-15_13-00-50.webp",
+    "rows": 15,
+    "cols": 15,
+    "quarter_turns_ccw": 1,
+    "cell_grid_corners": [
+      [
+        379,
+        457
+      ],
+      [
+        1233,
+        461
+      ],
+      [
+        1233,
+        1319
+      ],
+      [
+        366,
+        1313
+      ]
+    ],
+    "split": "holdout",
+    "expected_missing": [
+      "ZEBRA"
+    ]
+  },
+  "computer_vision": {
+    "original_filename": "photo_2026-12-15_13-00-53.webp",
+    "rows": 10,
+    "cols": 10,
+    "quarter_turns_ccw": 3,
+    "cell_grid_corners": [
+      [
+        364,
+        509
+      ],
+      [
+        1212,
+        520
+      ],
+      [
+        1216,
+        1365
+      ],
+      [
+        354,
+        1365
+      ]
+    ],
+    "split": "development",
+    "expected_missing": [
+      "ROBOT",
+      "ZEBRA"
+    ]
+  }
+}

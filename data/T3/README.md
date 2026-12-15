@@ -1,0 +1,45 @@
+# T3 test fixtures
+
+`raw/` contains the five supplied photos in their original orientation and encoding.
+`sheets.json` records the source filename, dimensions, the rotation applied to make the
+photo upright, and the four hand-annotated grid corners (top-left, top-right,
+bottom-right, bottom-left in the upright image). The corners mark the region
+covered by the cells. For Nature, this region sits inside the printed border.
+
+| Puzzle | Rows × columns | Split |
+| --- | --- | --- |
+| Computer Vision | 10 × 10 | Development |
+| Nature | 11 × 11 | Development |
+| Card Games | 15 × 15 | Development |
+| Board Games | 10 × 10 | Holdout |
+| Music | 15 × 15 | Holdout |
+
+Each folder in `fixtures/` contains:
+
+- `cells.npz` with an array named `cell_images` of shape `(rows, cols, 48, 48)`,
+  storing grayscale `uint8` samples after perspective correction and slicing.
+  The tiles preserve the paper background and any grid lines in the crop.
+- `neighbors.json` with `rows`, `cols`, and the eight-connected neighbor map.
+  A key such as `"2,3"` means zero-based row 2, column 3.
+- `words.txt` with nine words from the sheet and one deliberately absent word
+  (`ZEBRA`). The source also lists `ROBOT` on Computer Vision, but it does not
+  appear in that photographed grid. Expected absences are recorded in `sheets.json`.
+- `ground_truth.txt` with the manually transcribed letter grid for evaluation.
+
+Load a fixture with `src.T3.fixtures.load_fixture`. It returns rows, columns,
+the image array, a neighbor dictionary keyed by `(row, col)` tuples, and the
+word-list path. Labels are in a separate file for scoring. Tune on the
+development puzzles, then evaluate on the two holdout puzzles.
+
+Regenerate the crops and maps from the repository root with Python, NumPy and
+OpenCV installed:
+
+```bash
+python -m src.T3.prepare_fixtures
+```
+
+For a different cell resolution, use a separate output directory:
+
+```bash
+python -m src.T3.prepare_fixtures --cell-size 32 --output-dir /tmp/t3-cells-32
+```
