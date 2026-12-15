@@ -19,3 +19,13 @@
   Camera crops were used for scoring on the three development fixtures.
 - Inspected the template contact sheet and recorded top-1 and top-3 counts for
   the comparison. Card Games showed 15 instances of `R` ranked as `P`.
+
+## Reader error analysis and method comparison
+
+- Used an AI coding assistant to inspect the failed crops and isolate the cause
+  of the most frequent errors, implement matching alternatives and a second
+  shape feature, and produce the development comparison.
+- Kept a comparison with the original reader and reviewed representative crop
+  pairs and the two confusion matrices. Selected Otsu with symmetric Chamfer for
+  the next development step based on the 446 development cells.
+- Kept Board Games and Music reserved for the final held-out evaluation.
