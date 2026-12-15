@@ -40,3 +40,13 @@
 - Checked all eight moves, shared cells, repeated appearances, blank cells,
   false positives from turns, and development fixture results. The reference
   grids and the Chamfer reader gave the same word paths on all three sheets.
+
+## Paper orientation
+
+- Used an AI coding assistant to draft the four-way rotation and evaluation
+  for rectified crops, and to add the notebook demonstration and tests.
+- Ranked hypotheses by the number of distinct exact words. Tested a tied
+  score and zero matches as unresolved cases.
+- Checked all four simulated orientations on the three development sheets.
+  Verified the path coordinates against rotated annotations, and exercised
+  rectangular grids, color crops, and missing neighbor links in unit tests.

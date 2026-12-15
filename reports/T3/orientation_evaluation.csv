@@ -1,0 +1,13 @@
+sheet,input_rotation_ccw,expected_correction_ccw,chosen_correction_ccw,words_at_0,words_at_90,words_at_180,words_at_270,direction_correct,reference_paths,identical_paths,reference_absent,identical_absences
+nature,0,0,0,9,0,0,0,True,9,9,1,1
+nature,90,270,270,0,0,0,9,True,9,9,1,1
+nature,180,180,180,0,0,9,0,True,9,9,1,1
+nature,270,90,90,0,9,0,0,True,9,9,1,1
+card_games,0,0,0,9,0,0,0,True,9,9,1,1
+card_games,90,270,270,0,0,0,9,True,9,9,1,1
+card_games,180,180,180,0,0,9,0,True,9,9,1,1
+card_games,270,90,90,0,9,0,0,True,9,9,1,1
+computer_vision,0,0,0,8,0,0,0,True,8,8,2,2
+computer_vision,90,270,270,0,0,0,8,True,8,8,2,2
+computer_vision,180,180,180,0,0,8,0,True,8,8,2,2
+computer_vision,270,90,90,0,8,0,0,True,8,8,2,2
