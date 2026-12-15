@@ -60,3 +60,12 @@
   additional negative against the annotated grid before evaluation.
 - Selected the policy that recovered 11 missed present-word queries with
   zero false acceptances among 102 absent queries in this experiment.
+
+## T3 integration and held-out evaluation
+
+- Used an AI coding assistant to assemble the T3 entry point, add
+  integration tests, and record the held-out results.
+- Kept the Otsu/Chamfer reader and previously chosen tolerance thresholds
+  fixed for Board Games and Music. Scored exact and uncertain word paths
+  against the annotations over four quarter turns and two simulated
+  lower sample sizes per sheet.

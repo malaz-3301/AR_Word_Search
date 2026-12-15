@@ -62,6 +62,28 @@ python -m src.T3.templates
 
 The letter-recognition notebook generates the same four-font bank and demonstrates
 the connected-components and normalized-correlation baseline on the development
-fixtures. Matching takes the maximum score over the four templates for each letter
-before returning three distinct letters. The holdout fixtures are reserved for later
-evaluation.
+fixtures. Matching takes the maximum score over the four templates for each
+letter before returning three distinct letters.
+
+## Run T3 as a unit
+
+```python
+from pathlib import Path
+
+from src.T3.fixtures import load_fixture
+from src.T3.pipeline import solve_grid
+
+directory = Path("data/T3/fixtures/board_games")
+fixture = load_fixture(directory)
+result = solve_grid(fixture.rows, fixture.cols, fixture.cell_images,
+                    fixture.words_path, fixture.neighbors)
+
+if result.words is not None:
+    for word in result.words:
+        for match in word.matches:
+            print(word.word, word.status, match.cells)
+```
+
+The same function accepts the path to `neighbors.json` in the last
+argument. The format and held-out results are documented in
+[the T3 integration report](../../reports/T3/pipeline.md).

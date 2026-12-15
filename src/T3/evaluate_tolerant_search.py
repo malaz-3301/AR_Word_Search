@@ -40,7 +40,7 @@ class Trial:
     reference: tuple[WordResult, ...]
 
 
-def _sample_crops(crops: np.ndarray, sampled_size: int) -> np.ndarray:
+def sample_crops(crops: np.ndarray, sampled_size: int) -> np.ndarray:
     rows, cols, height, width = crops.shape
     if height == width == sampled_size:
         return crops
@@ -69,7 +69,7 @@ def load_trials(data: Path) -> list[Trial]:
         if any(item.found for item in reference if item.word in HARD_NEGATIVES[sheet]):
             raise ValueError(f"{sheet}: a hard negative is present in the reference grid")
         for sampled_size in (48, 18, 14):
-            crops = _sample_crops(fixture.cell_images, sampled_size)
+            crops = sample_crops(fixture.cell_images, sampled_size)
             candidates = tuple(tuple(reader.read(crop) for crop in row) for row in crops)
             trials.append(Trial(sheet, sampled_size, crops, candidates, fixture.neighbors, reference))
     return trials
