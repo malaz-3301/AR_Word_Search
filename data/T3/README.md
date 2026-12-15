@@ -43,3 +43,25 @@ For a different cell resolution, use a separate output directory:
 ```bash
 python -m src.T3.prepare_fixtures --cell-size 32 --output-dir /tmp/t3-cells-32
 ```
+
+## Letter templates
+
+`templates/letter_templates.npz` contains 26 glyphs from each of Liberation Sans
+Bold, Lato Regular, DejaVu Sans Mono, and Noto Serif Regular. The array
+`images[font, letter, y, x]` stores light-on-dark `uint8` glyphs at 32 × 32.
+`letters` and `font_names` label the two axes. Rendering uses Pillow at a larger
+size, followed by Otsu thresholding and aspect-ratio-preserving normalization.
+The same centering and resizing routine normalizes camera glyphs.
+
+The original font files and their notices are in `fonts/`. With Pillow, NumPy
+and OpenCV installed, regenerate the bank and its PNG preview from the repository root.
+
+```bash
+python -m src.T3.templates
+```
+
+The letter-recognition notebook generates the same four-font bank and demonstrates
+the connected-components and normalized-correlation baseline on the development
+fixtures. Matching takes the maximum score over the four templates for each letter
+before returning three distinct letters. The holdout fixtures are reserved for later
+evaluation.
