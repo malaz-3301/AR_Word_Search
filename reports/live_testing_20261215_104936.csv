@@ -1,0 +1,11 @@
+﻿snapshot_id,filename,captured_at,rotation,distance,lighting,width,height,camera_index,backend,image_path
+T01,T01_baseline_front.jpg,2026-12-15T10:52:16,approximately 0 degrees,normal,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T01_baseline_front.jpg
+T02,T02_clockwise_10.jpg,2026-12-15T10:53:30,approximately 10 degrees clockwise,normal,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T02_clockwise_10.jpg
+T03,T03_counterclockwise_10.jpg,2026-12-15T10:53:53,approximately 10 degrees counterclockwise,normal,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T03_counterclockwise_10.jpg
+T04,T04_clockwise_20.jpg,2026-12-15T10:55:12,approximately 20 degrees clockwise,normal,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T04_clockwise_20.jpg
+T05,T05_counterclockwise_20.jpg,2026-12-15T10:55:54,approximately 20 degrees counterclockwise,normal,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T05_counterclockwise_20.jpg
+T06,T06_far_distance.jpg,2026-12-15T10:56:28,approximately 0 degrees,farther than baseline,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T06_far_distance.jpg
+T07,T07_near_distance.jpg,2026-12-15T10:57:01,approximately 0 degrees,closer than baseline,uniform,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T07_near_distance.jpg
+T08,T08_left_shadow.jpg,2026-12-15T11:01:35,approximately 0 degrees,normal,slight shadow from left,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T08_left_shadow.jpg
+T09,T09_right_shadow.jpg,2026-12-15T11:03:48,approximately 0 degrees,normal,slight shadow from right,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T09_right_shadow.jpg
+T10,T10_low_light.jpg,2026-12-15T11:08:28,approximately 0 degrees,normal,reduced ambient light,1280,720,1,MSMF,c:\Users\VICTUS\Desktop\AR_Word_Search\data\snapshots\live_testing\run_20261215_104936\T10_low_light.jpg

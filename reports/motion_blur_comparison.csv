@@ -1,0 +1,6 @@
+﻿Experiment,Kernel_Size,Angle_Degrees,PSNR_vs_Reference_dB,Median_Time_ms,Image_Path
+Horizontal_Mild,9,0,25.635300782993053,1.3033500290475786,c:\Users\VICTUS\Desktop\AR_Word_Search\outputs\blur\Horizontal_Mild.png
+Horizontal_Moderate,15,0,21.524606544947385,8.142900071106851,c:\Users\VICTUS\Desktop\AR_Word_Search\outputs\blur\Horizontal_Moderate.png
+Horizontal_Strong,21,0,20.371013149993725,8.172000001650304,c:\Users\VICTUS\Desktop\AR_Word_Search\outputs\blur\Horizontal_Strong.png
+Diagonal_Moderate,15,45,21.650739542651515,6.2204499845393,c:\Users\VICTUS\Desktop\AR_Word_Search\outputs\blur\Diagonal_Moderate.png
+Vertical_Moderate,15,90,23.18870798408056,6.737949966918677,c:\Users\VICTUS\Desktop\AR_Word_Search\outputs\blur\Vertical_Moderate.png
