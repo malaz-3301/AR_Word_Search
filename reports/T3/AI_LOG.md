@@ -50,3 +50,13 @@
 - Checked all four simulated orientations on the three development sheets.
   Verified the path coordinates against rotated annotations, and exercised
   rectangular grids, color crops, and missing neighbor links in unit tests.
+
+## Tolerant word search
+
+- Used an AI coding assistant to add the exact-first recovery, competing-path
+  handling and tests, and to compare confidence thresholds.
+- Ran the comparison on the three upright development sheets at the
+  original resolution and two simulated lower resolutions. Checked each
+  additional negative against the annotated grid before evaluation.
+- Selected the policy that recovered 11 missed present-word queries with
+  zero false acceptances among 102 absent queries in this experiment.
