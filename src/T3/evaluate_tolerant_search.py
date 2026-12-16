@@ -6,11 +6,11 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-import cv2
 import numpy as np
 
 from .fixtures import NeighborMap, load_fixture
 from .orientation import CandidateGrid
+from .prepare_fixtures import sample_crops
 from .recognition import LetterReader
 from .templates import BANK_FILENAME, load_template_bank
 from .tolerant_search import SearchResult, TolerancePolicy, search_tolerant
@@ -38,20 +38,6 @@ class Trial:
     candidates: CandidateGrid
     neighbors: NeighborMap
     reference: tuple[WordResult, ...]
-
-
-def sample_crops(crops: np.ndarray, sampled_size: int) -> np.ndarray:
-    rows, cols, height, width = crops.shape
-    if height == width == sampled_size:
-        return crops
-    return np.stack([
-        cv2.resize(
-            cv2.resize(cell, (sampled_size, sampled_size), interpolation=cv2.INTER_AREA),
-            (width, height),
-            interpolation=cv2.INTER_CUBIC,
-        )
-        for cell in crops.reshape(-1, height, width)
-    ]).reshape(rows, cols, height, width)
 
 
 def load_trials(data: Path) -> list[Trial]:

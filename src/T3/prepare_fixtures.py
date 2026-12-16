@@ -10,6 +10,18 @@ import numpy as np
 from .fixtures import build_neighbor_map
 
 
+def sample_crops(crops: np.ndarray, sampled_size: int) -> np.ndarray:
+    """Simulate lower resolution and restore the original crop dimensions."""
+    rows, cols, height, width = crops.shape
+    if height == width == sampled_size:
+        return crops
+    sampled = []
+    for cell in crops.reshape(-1, height, width):
+        small = cv2.resize(cell, (sampled_size, sampled_size), interpolation=cv2.INTER_AREA)
+        sampled.append(cv2.resize(small, (width, height), interpolation=cv2.INTER_CUBIC))
+    return np.stack(sampled).reshape(rows, cols, height, width)
+
+
 def crop_cells(
     source: Path,
     corners: list[list[int]],

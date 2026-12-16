@@ -65,19 +65,23 @@ def detect_orientation(
     """
     cells = _grayscale_grid(cell_images)
     rows, cols = cells.shape[:2]
-    source_indices = np.arange(rows * cols).reshape(rows, cols)
+    input_indices = np.arange(rows * cols).reshape(rows, cols)
     queries = (words,) if isinstance(words, str) else tuple(words)
     trials = []
     for turns in range(4):
         rotated = rotate_cell_grid(cells, turns)
-        input_order = np.rot90(source_indices, turns).ravel()
-        ranked: list[CellCandidates] = [()] * (rows * cols)
-        for index, cell in zip(input_order, rotated.reshape(-1, *rotated.shape[2:]), strict=True):
-            ranked[index] = read_cell(np.ascontiguousarray(cell))
+        rotated_indices = np.rot90(input_indices, turns).ravel()
+        rotated_cells = rotated.reshape(-1, *rotated.shape[2:])
+        ranks_in_input_order: list[CellCandidates] = [()] * (rows * cols)
+        for index, cell in zip(rotated_indices, rotated_cells, strict=True):
+            ranks_in_input_order[index] = read_cell(np.ascontiguousarray(cell))
 
         # Restore the input order before searching. Rotating a grid keeps
         # all eight straight-line directions, so the input graph is valid.
-        candidates = tuple(tuple(ranked[r * cols:(r + 1) * cols]) for r in range(rows))
+        candidates = tuple(
+            tuple(ranks_in_input_order[start:start + cols])
+            for start in range(0, rows * cols, cols)
+        )
         letters = tuple(tuple(top[0].letter if top else None for top in row) for row in candidates)
         found = search_exact(letters, queries, neighbors)
         trials.append(OrientationTrial(turns * 90, candidates, found))

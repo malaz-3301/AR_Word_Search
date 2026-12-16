@@ -8,10 +8,10 @@ from time import perf_counter_ns
 
 import numpy as np
 
-from .evaluate_tolerant_search import sample_crops
 from .fixtures import build_neighbor_map, load_fixture
 from .orientation import rotate_cell_grid
 from .pipeline import GridSolution, solve_grid
+from .prepare_fixtures import sample_crops
 from .word_search import WordResult, load_words, search_exact
 
 

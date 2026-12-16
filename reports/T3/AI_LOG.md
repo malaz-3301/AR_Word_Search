@@ -77,3 +77,10 @@
 - Stored the supplied notebook in a lossless archive and checked the restored
   bytes against the original. The adapter works from saved geometry and the
   corresponding source frame or unannotated warped image.
+
+## Submission review
+
+- Used an AI coding assistant to simplify notebook cells and improve the
+  readability of the orientation and tolerant-search code.
+- Rechecked the ready-made crops and T2 input in fresh IPython sessions
+  and compared the reported results with the earlier evaluations.

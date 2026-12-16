@@ -20,7 +20,10 @@ def isolate_letter(cell: np.ndarray, threshold: str = "otsu") -> np.ndarray | No
     if threshold == "clahe_otsu":
         cell = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(4, 4)).apply(cell)
     if threshold == "adaptive":
-        block_size = min(25, max(3, (min(cell.shape) - 1) | 1))
+        block_size = min(25, min(cell.shape))
+        if block_size % 2 == 0:
+            block_size -= 1
+        block_size = max(3, block_size)
         ink = cv2.adaptiveThreshold(
             cell, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, block_size, 7,
         )
@@ -84,7 +87,8 @@ class LetterReader:
             glyph_distance = _distance_to_ink(ink)
             forward = self.template_distances[:, ink].mean(axis=1)
             reverse = (glyph_distance * self.template_ink).sum(axis=(1, 2)) / self.template_areas
-            return 1 / (1 + (forward + reverse) / 2)
+            mean_distance = (forward + reverse) / 2
+            return 1 / (1 + mean_distance)
         if self.method == "iou":
             shared = np.count_nonzero(self.template_ink & ink, axis=(1, 2))
             return shared / (self.template_areas + ink.sum() - shared)

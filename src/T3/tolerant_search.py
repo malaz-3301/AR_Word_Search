@@ -53,6 +53,23 @@ def _segment(match: WordMatch) -> tuple[Cell, ...]:
     return min(match.cells, match.cells[::-1])
 
 
+def _cell_options(cell: Cell, ranked: Sequence[Candidate], policy: TolerancePolicy) -> CellOptions:
+    if not ranked:
+        return {}
+    primary = ranked[0]
+    choices: CellOptions = {primary.letter: None}
+    if primary.score > policy.max_primary_score:
+        return choices
+
+    for alternative in ranked[1:3]:
+        gap = primary.score - alternative.score
+        if alternative.letter == primary.letter or alternative.score < policy.min_alternative_score:
+            continue
+        if 0 <= gap <= policy.max_score_gap:
+            choices[alternative.letter] = Substitution(cell, primary, alternative)
+    return choices
+
+
 def _make_options(
     candidates: CandidateRows, policy: TolerancePolicy,
 ) -> tuple[list[list[CellOptions]], dict[str, list[Cell]]]:
@@ -61,22 +78,39 @@ def _make_options(
     for row, line in enumerate(candidates):
         options_row = []
         for col, ranked in enumerate(line):
-            choices = {}
-            if ranked:
-                primary = ranked[0]
-                choices[primary.letter] = None
-                if primary.score <= policy.max_primary_score:
-                    for alternative in ranked[1:3]:
-                        gap = primary.score - alternative.score
-                        if alternative.letter != primary.letter and (
-                            alternative.score >= policy.min_alternative_score and 0 <= gap <= policy.max_score_gap
-                        ):
-                            choices[alternative.letter] = Substitution((row, col), primary, alternative)
-                for letter in choices:
-                    starts[letter].append((row, col))
+            choices = _cell_options((row, col), ranked, policy)
+            for letter in choices:
+                starts[letter].append((row, col))
             options_row.append(choices)
         grid.append(options_row)
     return grid, starts
+
+
+def _recover_word(
+    word: str,
+    matches: Iterable[WordMatch],
+    grid: Sequence[Sequence[CellOptions]],
+    claimed: set[tuple[Cell, ...]],
+    policy: TolerancePolicy,
+) -> SearchResult:
+    recovery = None
+    for match in matches:
+        if _segment(match) in claimed:
+            continue
+        changes = []
+        for (row, col), letter in zip(match.cells, word, strict=True):
+            substitution = grid[row][col][letter]
+            if substitution is not None:
+                changes.append(substitution)
+
+        # A majority of letters must still match in the primary reading.
+        has_exact_majority = 2 * len(changes) < len(word)
+        if not has_exact_majority or not 1 <= len(changes) <= policy.max_substitutions:
+            continue
+        if recovery is not None:
+            return SearchResult(word, "not_found")
+        recovery = SearchResult(word, "uncertain", (match,), tuple(changes))
+    return recovery if recovery is not None else SearchResult(word, "not_found")
 
 
 def search_tolerant(
@@ -91,7 +125,10 @@ def search_tolerant(
     Most letters must still match literally. A recovery keeps the supplied
     coordinates and includes the primary and replacement scores for review.
     """
-    primary = tuple(tuple(ranked[0].letter if ranked else None for ranked in row) for row in candidates)
+    primary = [
+        [ranked[0].letter if ranked else None for ranked in row]
+        for row in candidates
+    ]
     exact = search_exact(primary, words, neighbors)
     claimed = {_segment(match) for result in exact for match in result.matches}
     grid, starts = _make_options(candidates, policy)
@@ -102,33 +139,16 @@ def search_tolerant(
             results.append(SearchResult(result.word, "exact", result.matches))
             continue
 
-        proposals = []
-        for match in _distinct_matches(grid, result.word, starts.get(result.word[0], ()), neighbors):
-            if _segment(match) in claimed:
-                continue
-            changed = tuple(
-                substitution
-                for (r, c), letter in zip(match.cells, result.word, strict=True)
-                if (substitution := grid[r][c][letter]) is not None
-            )
-            has_exact_majority = 2 * len(changed) < len(result.word)
-            if has_exact_majority and 1 <= len(changed) <= policy.max_substitutions:
-                proposals.append(SearchResult(result.word, "uncertain", (match,), changed))
-                if len(proposals) == 2:
-                    break
-        if len(proposals) == 1:
-            proposal = proposals[0]
-            results.append(proposal)
-            path = proposal.matches[0].cells
-            segment = _segment(proposal.matches[0])
-            spelling = proposal.word if path == segment else proposal.word[::-1]
+        paths = _distinct_matches(grid, result.word, starts.get(result.word[0], ()), neighbors)
+        candidate = _recover_word(result.word, paths, grid, claimed, policy)
+        results.append(candidate)
+        if candidate.found:
+            match = candidate.matches[0]
+            segment = _segment(match)
+            spelling = candidate.word if match.cells == segment else candidate.word[::-1]
             tentative_spellings[segment].add(spelling)
-        else:
-            results.append(SearchResult(result.word, "not_found"))
 
-    return tuple(
-        SearchResult(result.word, "not_found")
-        if result.status == "uncertain" and len(tentative_spellings[_segment(result.matches[0])]) > 1
-        else result
-        for result in results
-    )
+    for index, result in enumerate(results):
+        if result.status == "uncertain" and len(tentative_spellings[_segment(result.matches[0])]) > 1:
+            results[index] = SearchResult(result.word, "not_found")
+    return tuple(results)
