@@ -1,0 +1,361 @@
+{
+  "cell_images_shape": [
+    10,
+    10,
+    48,
+    48
+  ],
+  "correction_degrees_ccw": 0,
+  "exact_word_counts": {
+    "0": 8,
+    "90": 0,
+    "180": 0,
+    "270": 0
+  },
+  "words": [
+    {
+      "word": "CAMERA",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            4,
+            0
+          ],
+          "direction": [
+            0,
+            1
+          ],
+          "cells": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "FILTER",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            9,
+            1
+          ],
+          "direction": [
+            -1,
+            1
+          ],
+          "cells": [
+            [
+              9,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "MATRIX",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            3,
+            6
+          ],
+          "direction": [
+            1,
+            -1
+          ],
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "PIXEL",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            5,
+            0
+          ],
+          "direction": [
+            1,
+            0
+          ],
+          "cells": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "CORNER",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            9,
+            9
+          ],
+          "direction": [
+            0,
+            -1
+          ],
+          "cells": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              4
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "EDGE",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            3,
+            3
+          ],
+          "direction": [
+            -1,
+            -1
+          ],
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "KERNEL",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            0,
+            4
+          ],
+          "direction": [
+            1,
+            1
+          ],
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "VISION",
+      "status": "exact",
+      "matches": [
+        {
+          "start": [
+            8,
+            7
+          ],
+          "direction": [
+            -1,
+            0
+          ],
+          "cells": [
+            [
+              8,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        }
+      ],
+      "substitutions": []
+    },
+    {
+      "word": "ROBOT",
+      "status": "not_found",
+      "matches": [],
+      "substitutions": []
+    },
+    {
+      "word": "ZEBRA",
+      "status": "not_found",
+      "matches": [],
+      "substitutions": []
+    }
+  ]
+}

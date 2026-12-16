@@ -69,3 +69,11 @@
   fixed for Board Games and Music. Scored exact and uncertain word paths
   against the annotations over four quarter turns and two simulated
   lower sample sizes per sheet.
+
+## Supplied T2 export
+
+- Used an AI coding assistant to read the executed notebook and the T01 export,
+  implement the T2 crop adapter, and verify its results against reference paths.
+- Stored the supplied notebook in a lossless archive and checked the restored
+  bytes against the original. The adapter works from saved geometry and the
+  corresponding source frame or unannotated warped image.
