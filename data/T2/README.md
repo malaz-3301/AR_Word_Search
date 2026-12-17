@@ -6,7 +6,24 @@ coordinates and bounds. `real_world_neighbor_maps[scenario_id]` stores
 the eight directional neighbors. The example `T01/perspective_data.npz`
 contains the homography, dimensions and row/column boundaries.
 
-## Run T3 from the supplied T2 geometry
+## Run T3 from the saved T2 exports
+
+The repository includes T01–T10 in `outputs/t2/real_world_geometry/`.
+Open `notebooks/T3/02_Word_Search_and_Orientation.ipynb` and run the
+Option 2 cell. Set `scenario_id` to choose a scenario. The default words
+are in `data/T3/fixtures/computer_vision/words.txt`; change `words_file`
+when using another sheet. No separate `words.txt` at the root is needed.
+
+From the repository root, the equivalent command for T01 is:
+
+```text
+python -m src.T3.t2_bridge --warped outputs/t2/real_world_geometry/T01/warped_color.png --geometry outputs/t2/real_world_geometry/T01/perspective_data.npz --words data/T3/fixtures/computer_vision/words.txt
+```
+
+Use the image and geometry from the same scenario. T3 reads these exports
+without modifying them. A new T2 run is only needed for a new capture.
+
+## Run the archived T01 source-frame example
 
 Run this command from the repository root with the usual T3 dependencies.
 
